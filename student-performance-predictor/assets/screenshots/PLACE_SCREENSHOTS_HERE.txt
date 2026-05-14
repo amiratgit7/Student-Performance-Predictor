@@ -1,0 +1,5 @@
+Place app screenshots here for documentation (e.g. home.png, prediction.png).
+
+Example README image syntax after you add files:
+
+![Home screen](assets/screenshots/home.png)

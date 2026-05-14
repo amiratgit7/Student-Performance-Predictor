@@ -1,0 +1,31 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
+
+# SQLite user database (recreated at runtime; do not commit personal data)
+database/*.db
+
+# Local experiments (keep committed models for clone-and-run)
+# Uncomment if you prefer not to version binaries:
+# models/*.pkl
