@@ -1,0 +1,26 @@
+# Claude Code local workspace (never deploy)
+.claude/
+
+# Dependencies / virtualenvs
+**/node_modules/
+**/.venv/
+**/venv/
+
+# Build output
+**/.next/
+**/out/
+**/build/
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# Local SQLite data
+**/database/*.db
+
+# Env files
+**/.env*.local
+
+# OS
+.DS_Store
+Thumbs.db

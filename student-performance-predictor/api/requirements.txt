@@ -1,0 +1,12 @@
+# Backend API runtime deps (FastAPI service only).
+# The repo-level requirements.txt keeps Streamlit/Plotly for the legacy UI;
+# this lean set is what Render installs for the API service.
+fastapi>=0.109.0,<1
+uvicorn[standard]>=0.27.0,<1
+pydantic>=2.5.0,<3
+pandas>=2.0.0,<3
+numpy>=1.24.0,<3
+scikit-learn>=1.3.0,<2
+joblib>=1.3.0,<2
+scipy>=1.11.0,<2
+bcrypt>=4.1.0,<5

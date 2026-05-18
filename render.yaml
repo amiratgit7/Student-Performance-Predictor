@@ -1,0 +1,37 @@
+# Render Blueprint — deploys the whole project (Python ML API + Next.js UI).
+# In Render: New > Blueprint > pick this repo. Both services deploy and
+# auto-wire together (the web app proxies /api/* to the API service).
+services:
+  # ---- Python FastAPI ML backend ----
+  - type: web
+    name: spp-api
+    runtime: python
+    rootDir: student-performance-predictor
+    plan: free
+    buildCommand: pip install -r api/requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+  # ---- Next.js frontend ----
+  - type: web
+    name: spp-web
+    runtime: node
+    rootDir: student-performance-predictor/frontend
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npx next start -p $PORT
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      # Auto-filled with the API service hostname; next.config.mjs
+      # normalizes it to https:// and proxies /api/* there.
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: spp-api
+          property: host
